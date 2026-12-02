@@ -14,7 +14,6 @@ app.secret_key = "youthbridge_secret_key_2026"
 def create_database():
     conn = sqlite3.connect("youthbridge.db")
 
-    # STUDENT DETAILS TABLE
     conn.execute("""
         CREATE TABLE IF NOT EXISTS students (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -25,22 +24,12 @@ def create_database():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
-    columns = [
-        row[1] for row in conn.execute(
-            "PRAGMA table_info(users)"
-        ).fetchall()
-    ]
 
-    if "password_hash" not in columns:
-        conn.execute(
-            "ALTER TABLE users ADD COLUMN password_hash TEXT"
-        )
-    # STUDENT LOGIN TABLE
     conn.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT UNIQUE,
-            password TEXT,
+            password_hash TEXT,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
