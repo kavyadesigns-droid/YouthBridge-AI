@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Report - YouthBridge AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="report-container">
+
+        <h1>Your Career Analysis Report</h1>
+        <p>Welcome, {{ student_name }}!</p>
+
+        <!-- Student Details -->
+        <div class="report-card">
+            <h2>Student Details</h2>
+            <p><strong>Name:</strong> {{ student_name }}</p>
+            <p><strong>Education:</strong> {{ education }}</p>
+            <p><strong>Selected Career:</strong> {{ selected_career }}</p>
+        </div>
+
+        <!-- Skill Analysis -->
+        <div class="report-card">
+            <h2>Skill Analysis</h2>
+
+            <h3>Skill Match Score: {{ score }}%</h3>
+
+            <p><strong>Matched Skills:</strong></p>
+            <p>{{ matched | join(', ') }}</p>
+
+            <p><strong>Skills to Improve:</strong></p>
+            <p>{{ missing | join(', ') }}</p>
+        </div>
+        <!-- SKILL IMPROVEMENT SUGGESTIONS -->
+
+<div class="report-card">
+    <h2>Skill Improvement Suggestions</h2>
+
+    {% if missing %}
+        <p>Focus on learning these skills to improve your career readiness:</p>
+
+        {% for skill in missing %}
+            <div class="resource-item">
+                <h3>{{ skill | title }}</h3>
+                <p>Practice this skill and complete related projects.</p>
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <p>Great! You have matched all the required skills.</p>
+    {% endif %}
+</div>
+        <!-- STUDENT PROFILE -->
+
+        <div class="report-card">
+            <h2>Student Profile</h2>
+
+            <p><strong>Name:</strong> {{ student_name }}</p>
+
+            <p><strong>Education:</strong> {{ education }}</p>
+
+            <p><strong>Selected Career:</strong> {{ selected_career }}</p>
+
+            <p><strong>Skill Match:</strong> {{ score }}%</p>
+       </div>
+        <!-- CAREER READINESS SCORE -->
+        
+<!-- CAREER READINESS SCORE -->
+
+       <div class="report-card">
+
+            <h2>Career Readiness Score</h2>
+
+            <h1>{{ readiness_score }}%</h1>
+
+            <p>Your overall career preparation level.</p>
+
+            <form action="/readiness" method="POST">
+
+    <input type="hidden" name="student_name"
+           value="{{ student_name }}">
+
+    <input type="hidden" name="education"
+           value="{{ education }}">
+
+    <input type="hidden" name="career"
+           value="{{ selected_career }}">
+
+    <input type="hidden" name="readiness_score"
+           value="{{ readiness_score }}">
+
+    <input type="hidden" name="score"
+           value="{{ score }}">
+
+    <input type="hidden" name="progress"
+           value="{{ progress }}">
+
+    <input type="hidden" name="matched"
+           value="{{ matched|length }}">
+
+    <input type="hidden" name="missing"
+           value="{{ missing|length }}">
+
+    <button type="submit" class="back-btn">
+        View Career Readiness Dashboard
+    <button onclick="window.print()" class="back-btn">
+         Download Career Report
+</button>
+    </button>
+
+</form>
+
+        </div>
+
+        <!-- Learning Roadmap -->
+        <div class="report-card">
+            <h2>Personalized Learning Roadmap</h2>
+
+            <form action="{{ url_for('report') }}" method="POST">
+
+                <input type="hidden" name="student_name"
+                       value="{{ student_name }}">
+
+                <input type="hidden" name="education"
+                       value="{{ education }}">
+
+                <input type="hidden" name="student_skills"
+                       value="{{ student_skills | join(',') }}">
+
+                <input type="hidden" name="career"
+                       value="{{ selected_career }}">
+
+                {% for item in roadmap %}
+                    <label class="roadmap-item">
+                        <input type="checkbox"
+                               name="completed"
+                               value="{{ item }}"
+                               {% if item in completed_skills %}checked{% endif %}>
+                        {{ item }}
+                    </label>
+                {% endfor %}
+
+                <button type="submit">Update My Progress</button>
+
+            </form>
+
+            <!-- Progress Tracker -->
+            <div class="progress-details">
+
+                <h3>Learning Progress: {{ progress }}%</h3>
+
+               <div class="progress-bar">
+    <div class="progress-fill"
+         style="width: {{ progress }}%;">
+    </div>
+</div>
+
+                <p>Completed: {{ completed }}</p>
+                <p>Remaining: {{ remaining }}</p>
+                <p>Total Learning Steps: {{ total }}</p>
+
+            </div>
+        </div>
+<!-- FREE LEARNING RESOURCES -->
+<div class="report-card">
+
+    <h2>Free Learning Resources</h2>
+
+    <p>Use these free resources to improve your career skills.</p>
+
+    <div class="resource-list">
+
+        {% for resource in resources %}
+
+        <div class="resource-item">
+            <h3>{{ resource.name }}</h3>
+
+            <a href="{{ resource.url }}" target="_blank">
+                Start Learning →
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+        <!-- Job Suggestions -->
+        <div class="report-card">
+            <h2>Suggested Job Roles</h2>
+
+            <ul>
+                {% for job in jobs %}
+                    <li>{{ job }}</li>
+                {% endfor %}
+            </ul>
+
+            <p class="note">
+                Note: These are sample job role suggestions,
+                not verified live vacancies.
+            </p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-home">
+            Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>

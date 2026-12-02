@@ -1,0 +1,202 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YouthBridge AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">🎓 YouthBridge <span>AI</span></div>
+
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#careers">Career Paths</a>
+            <a href="#resources">Resources</a>
+            <a href="#contact">Contact</a>
+            <a href="{{ url_for('admin_login') }}">Admin Login</a>
+            <a href="{{ url_for('student_logout') }}">Logout</a>
+        </div>
+
+        <a href="#register" class="login">👤 Get Started</a>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Build Your Future with
+                <span>AI-Powered Career Guidance</span>
+            </h1>
+
+            <p>
+                Discover your strengths, explore career options,
+                and get personalized learning paths — all in one place!
+            </p>
+
+            <a href="#register" class="get-started">Get Started →</a>
+
+            <h3>Dream · Plan · Achieve</h3>
+
+        </div>
+
+        <div class="hero-image">
+            <div class="ai-circle">AI</div>
+            <div class="student">👩🏻‍💻</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="about">
+
+        <h1>About YouthBridge AI</h1>
+
+        <p>
+            YouthBridge AI is a career guidance platform designed
+            to help students identify their skills, explore suitable
+            career opportunities, and develop their professional abilities.
+            It provides personalized career recommendations and learning
+            roadmaps based on students' existing skills.
+        </p>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <div>
+                <h2>Skill Analysis</h2>
+                <p>Know your skills and identify your strengths.</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🧭</div>
+            <div>
+                <h2>Career Recommendations</h2>
+                <p>Explore career paths based on your profile.</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <div>
+                <h2>Personalized Learning Roadmap</h2>
+                <p>Get a step-by-step plan to build your skills.</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Career Paths Section -->
+    <section id="careers" class="about">
+
+        <h1>Explore Career Paths</h1>
+
+        <p>
+            Discover different career options such as Front-End Developer,
+            Full-Stack Developer, Python Developer, UI/UX Designer,
+            Email Developer, and Data Analyst.
+        </p>
+
+    </section>
+
+
+    <!-- Resources Section -->
+    <section id="resources" class="about">
+
+        <h1>Learning Resources</h1>
+
+        <p>
+            Improve your knowledge through programming practice,
+            technical learning, project development, and personalized
+            learning roadmaps.
+        </p>
+
+    </section>
+
+
+    <!-- Student Registration Form -->
+    <section id="register" class="about">
+
+        <h1>Start Your Career Analysis</h1>
+
+        <p>Enter your details to discover suitable career paths.</p>
+
+        <form action="{{ url_for('analyze') }}" method="POST">
+
+            <input
+                type="text"
+                name="student_name"
+                placeholder="Enter Your Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="education"
+                placeholder="Enter Your Education (MCA)"
+                required
+            >
+
+            <input
+                type="text"
+                name="skills"
+                placeholder="Enter Skills (HTML, CSS, Python)"
+                required
+            >
+
+            <input
+                type="text"
+                name="interest"
+                placeholder="Your Career Interest"
+            >
+
+            <button type="submit">Analyze My Skills →</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="about">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Have questions about your career journey?
+            YouthBridge AI is here to help you explore your future.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        YOUR AI CAREER COMPANION 🚀
+        <p>© 2026 YouthBridge AI. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

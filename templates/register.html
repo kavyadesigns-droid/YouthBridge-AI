@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration - YouthBridge AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="register-page">
+
+    <div class="register-card">
+
+        <h2>Create Account</h2>
+        <p>Join YouthBridge AI</p>
+
+        {% if error %}
+            <p class="register-error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Create username" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Create password" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account? <a href="/login">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

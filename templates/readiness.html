@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouthBridge AI - Career Readiness</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="dashboard-header">
+        <h2>YouthBridge <span>AI</span></h2>
+        <p>Career Development Dashboard</p>
+    </header>
+
+    <section class="welcome">
+        <h1>Career Readiness Dashboard</h1>
+        <p>Track your skills and prepare for your dream career.</p>
+    </section>
+
+    <div class="readiness-card">
+        <div class="readiness-info">
+            <h2>Overall Career Readiness</h2>
+            <p>Your career preparation progress</p>
+            <h1>{{ readiness_score }}%</h1>
+            <p>Keep learning and improving your skills!</p>
+        </div>
+
+        <div class="circle"
+             style="--progress: {{ readiness_score }};">
+            <div class="circle-inner">
+                <strong>{{ readiness_score }}%</strong>
+                <small>Ready</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="score-grid">
+
+        <div class="score-card">
+            <h3>Skill Match</h3>
+            <h2>{{ score }}%</h2>
+            <p>Your skills matching the selected career.</p>
+        </div>
+
+        <div class="score-card">
+            <h3>Learning Progress</h3>
+            <h2>{{ progress }}%</h2>
+            <p>Your completed learning roadmap.</p>
+        </div>
+
+    </div>
+
+    <div class="student-card">
+        <h2>Student Career Report</h2>
+
+        <p><strong>Student Name:</strong> {{ student_name }}</p>
+        <p><strong>Education:</strong> {{ education }}</p>
+        <p><strong>Selected Career:</strong> {{ selected_career }}</p>
+
+        <p><strong>Matched Skills:</strong> {{ matched }}</p>
+        <p><strong>Missing Skills:</strong> {{ missing }}</p>
+    </div>
+
+    <a href="/" class="back-btn">Back to Home</a>
+
+</div>
+
+</body>
+</html>
