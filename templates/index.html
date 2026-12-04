@@ -10,7 +10,6 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
     <!-- Navigation Bar -->
@@ -155,14 +154,14 @@
             <input
                 type="text"
                 name="education"
-                placeholder="Enter Your Education (MCA)"
+                placeholder="Enter Your Education"
                 required
             >
 
             <input
                 type="text"
                 name="skills"
-                placeholder="Enter Skills (HTML, CSS, Python)"
+                placeholder="Enter Skills"
                 required
             >
 
@@ -197,6 +196,6 @@
         YOUR AI CAREER COMPANION 🚀
         <p>© 2026 YouthBridge AI. All Rights Reserved.</p>
     </footer>
-
+    {% include "chatbot_widget.html" %} 
 </body>
 </html>

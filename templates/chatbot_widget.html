@@ -1,0 +1,100 @@
+
+<div id="chatbot-container">
+
+    <button id="chatbot-toggle" onclick="toggleChatbot()">
+        💬
+    </button>
+
+    <div id="chatbot-panel">
+
+        <div class="chatbot-header">
+            <span>YouthBridge AI Assistant</span>
+            <button onclick="toggleChatbot()">✕</button>
+        </div>
+
+        <div id="chatbot-messages">
+            <div class="bot-message">
+                Hello! Welcome to YouthBridge AI. 👋
+                <br>
+                I'm your career guidance assistant.
+                <br>
+                Tell me what career field interests you!
+            </div>
+        </div>
+
+        <div class="chatbot-input-area">
+            <input
+                type="text"
+                id="chatbot-input"
+                placeholder="Type your message..."
+                onkeydown="if(event.key === 'Enter') sendMessage()"
+            >
+
+            <button id="chatbot-send" onclick="sendMessage()">
+                Send
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleChatbot() {
+    const panel = document.getElementById("chatbot-panel");
+
+    panel.style.display =
+        panel.style.display === "flex" ? "none" : "flex";
+}
+
+function addMessage(message, className) {
+    const messages = document.getElementById("chatbot-messages");
+
+    const div = document.createElement("div");
+    div.className = className;
+    div.textContent = message;
+
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+async function sendMessage() {
+    const input = document.getElementById("chatbot-input");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    addMessage(message, "user-message");
+    input.value = "";
+
+    try {
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            addMessage("Please login to use the chatbot.", "bot-message");
+            return;
+        }
+
+        addMessage(
+            data.reply || data.response || "Sorry, I couldn't understand.",
+            "bot-message"
+        );
+
+    } catch (error) {
+        addMessage(
+            "Unable to connect. Please try again.",
+            "bot-message"
+        );
+    }
+}
+</script>
